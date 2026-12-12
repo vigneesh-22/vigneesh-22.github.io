@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vicky – CSE Student & Builder</title>
+<meta name="claude:search" content="Personal 3D animated portfolio of Vicky, a third-year Computer Science and Engineering student. A floating wireframe 3D scene reacts to mouse and scroll, with tilting project cards for five AI, Linux, robotics, IoT and Flutter projects, plus skills. Dark and light themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f5fa;--card:rgba(255,255,255,.72);--text:#14181f;--muted:#566075;--line:rgba(20,24,31,.12);--accent:#3b5bdb;--accent2:#c026d3;--ok:#1f8a4c;--warn:#b7791f;--idea:#6b46c1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070a12;--card:rgba(20,26,40,.62);--text:#eef1f8;--muted:#9aa6bd;--line:rgba(255,255,255,.12);--accent:#7c93ff;--accent2:#f472d0;--ok:#4cc38a;--warn:#e0b04c;--idea:#b79cff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070a12;--card:rgba(20,26,40,.62);--text:#eef1f8;--muted:#9aa6bd;--line:rgba(255,255,255,.12);--accent:#7c93ff;--accent2:#f472d0;--ok:#4cc38a;--warn:#e0b04c;--idea:#b79cff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 20px}
+nav{position:fixed;top:50%;right:calc(env(safe-area-inset-right,0px) + 14px);transform:translateY(-50%);transition:transform .45s cubic-bezier(.2,.7,.2,1);z-index:10;display:flex;flex-direction:column;gap:6px;width:max-content;margin:0;padding:8px;border-radius:22px;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.22),0 3px 0 var(--line)}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;color:var(--text);text-decoration:none;font-weight:600;font-size:14px;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+nav a:hover{background:color-mix(in srgb,var(--accent) 22%,transparent);transform:translateX(-4px)}
+nav a svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){nav a span{display:none}nav a{padding:11px}}
+nav.away{transform:translateY(-50%) translateX(calc(100% + 30px));pointer-events:none}
+#navtab{position:fixed;top:50%;right:env(safe-area-inset-right,0px);z-index:10;width:34px;height:56px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line);border-right:0;border-radius:14px 0 0 14px;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--text);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.22);transform:translateY(-50%) translateX(110%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+#navtab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.navaway #navtab{transform:translateY(-50%) translateX(0)}
+nav a.on{background:var(--accent);color:#fff;box-shadow:0 6px 14px color-mix(in srgb,var(--accent) 45%,transparent)}
+.hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0 36px;perspective:900px}
+.hero small{color:var(--accent);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(36px,8vw,64px);line-height:1.08;margin:10px 0 14px;transform-style:preserve-3d;transition:transform .15s ease-out;
+text-shadow:1px 1px 0 var(--accent),2px 2px 0 var(--accent),3px 3px 0 color-mix(in srgb,var(--accent) 70%,#000),4px 4px 0 color-mix(in srgb,var(--accent) 50%,#000),8px 10px 22px rgba(0,0,0,.35)}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(3px 4px 0 color-mix(in srgb,var(--accent) 45%,#000))}
+.hero p{max-width:560px;color:var(--muted);font-size:18px;margin:0 0 22px}
+.btn{display:inline-block;padding:11px 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--text);text-decoration:none;font-weight:600;margin:0 8px 8px 0;box-shadow:0 5px 0 var(--line);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+.btn.p:hover{box-shadow:0 2px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+h2{font-size:28px;margin:64px 0 18px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));perspective:1100px}
+.card{background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:20px;transform-style:preserve-3d;transition:transform .18s ease-out,box-shadow .25s;box-shadow:0 10px 30px rgba(0,0,0,.14);will-change:transform}
+.card:hover{box-shadow:0 22px 50px rgba(0,0,0,.28)}
+.card>*{transform:translateZ(18px)}
+.card h3{margin:0 0 4px;font-size:20px}
+.dom{color:var(--muted);font-size:13px;margin:0 0 10px}
+.card p{margin:0 0 12px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+ul.f{list-style:none;padding:0;margin:0;font-size:14px}
+ul.f li{display:flex;gap:8px;align-items:flex-start;margin:5px 0}
+.b{flex:none;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;border:1px solid currentColor;margin-top:3px}
+.b.done{color:var(--ok)}.b.wip{color:var(--warn)}.b.plan{color:var(--idea)}
+.legend{font-size:13px;color:var(--muted);margin-bottom:16px}
+.skills{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));perspective:1100px}
+.skills h4{margin:0 0 6px;font-size:14px;color:var(--accent)}
+.skills p{margin:0;font-size:14px;color:var(--muted)}
+footer{margin:64px 0 32px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.js .rv{opacity:0;transform:perspective(900px) translateY(40px) rotateX(18deg) translateZ(-60px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="wrap">
+<nav aria-label="Sections">
+<a href="#projects" title="Work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Work</span></a>
+<a href="#skills" title="Tech Stack"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="8 8 4 12 8 16"/><polyline points="16 8 20 12 16 16"/><line x1="13.5" y1="6" x2="10.5" y2="18"/></svg><span>Tech Stack</span></a>
+<a href="#contact" title="Get in touch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg><span>Get in touch</span></a>
+</nav>
+<button id="navtab" type="button" aria-label="Open menu" title="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 6 9 12 15 18"/></svg></button>
+
+<header class="hero">
+<small>Computer Science &amp; Engineering · 3rd year</small>
+<h1 id="t">Hi, I’m <span class="grad">Vicky.</span><br>I build things that think and sense.</h1>
+<p>CSE student at Sai Ram Engineering College working across AI, Linux, robotics, IoT and mobile apps. I like projects where software meets real hardware, and I’m aiming for a career in AI, cloud and DevOps engineering.</p>
+<div><a class="btn p" href="#projects">See my projects</a><a class="btn" href="https://github.com/vigneesh-22" target="_blank" rel="noopener">GitHub</a><a class="btn" href="mailto:viky007221@gmail.com">Email me</a></div>
+</header>
+
+<section id="projects">
+<h2 class="rv">Projects</h2>
+<div class="legend rv">Status tags: <span class="b done">BUILT</span> <span class="b wip">IN PROGRESS</span> <span class="b plan">PLANNED</span></div>
+<div class="grid">
+
+<article class="card rv">
+<h3>Kernova</h3>
+<div class="dom">AI · Linux · System Administration</div>
+<p>A local-first AI assistant that lets you manage a Linux computer using natural language, with models running on your own machine through Ollama.</p>
+<ul class="f">
+<li><span class="b done">BUILT</span>Local AI with Ollama, FastAPI backend</li>
+<li><span class="b done">BUILT</span>System monitoring (psutil), command execution, file management</li>
+<li><span class="b plan">PLANNED</span>Offline voice, Tamil/Tanglish support, container management</li>
+</ul>
+<div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Ollama</span><span class="tag">Ubuntu</span><span class="tag">JavaScript</span></div>
+</article>
+
+<article class="card rv">
+<h3>DrillPulse</h3>
+<div class="dom">AI · Robotics · IoT · Embedded</div>
+<p>An underground mine safety and rescue rover concept that monitors gas and temperature and supports rescue operations. Developed and presented in the Smart India Hackathon context.</p>
+<ul class="f">
+<li><span class="b done">BUILT</span>Gas and temperature monitoring, ROS2 communication</li>
+<li><span class="b plan">PLANNED</span>Autonomous navigation with LiDAR (concept)</li>
+<li><span class="b plan">PLANNED</span>Edge AI, LoRa long-range data link</li>
+</ul>
+<div class="tags"><span class="tag">Raspberry Pi</span><span class="tag">ESP32</span><span class="tag">ROS2</span><span class="tag">LiDAR</span><span class="tag">LoRa</span></div>
+</article>
+
+<article class="card rv">
+<h3>SafeVel / Setix</h3>
+<div class="dom">IoT · Embedded · Emergency Response</div>
+<p>An IoT accident-response and SOS system. Setix is the companion Flutter app; the vehicle unit uses an ESP32 with motion, GPS and GSM modules.</p>
+<ul class="f">
+<li><span class="b done">BUILT</span>Prototype design, Setix app UI, QR pairing spec, Firebase schema</li>
+<li><span class="b wip">IN PROGRESS</span>Hardware assembly, computer vision</li>
+<li><span class="b done">BUILT</span>Pitch submitted to the MSME 6.0 Hackathon</li>
+</ul>
+<div class="tags"><span class="tag">ESP32</span><span class="tag">GSM</span><span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">QR</span></div>
+</article>
+
+<article class="card rv">
+<h3>Monify</h3>
+<div class="dom">Mobile Application Development · Offline-First</div>
+<p>An offline-first personal finance application built with Flutter and Dart. Transaction data is persisted locally in SQLite and app state is managed with Provider, so the app is fully functional without a network connection.</p>
+<ul class="f">
+<li><span class="b done">BUILT</span>Daily income and expense tracking with configurable opening balance</li>
+<li><span class="b done">BUILT</span>Local persistence with SQLite; no network dependency</li>
+<li><span class="b done">BUILT</span>Light and dark theme support</li>
+<li><span class="b plan">PLANNED</span>Local chatbot assistant</li>
+</ul>
+<div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">SQLite</span><span class="tag">Provider</span></div>
+</article>
+
+<article class="card rv">
+<h3>YOLO Rock Detection</h3>
+<div class="dom">Machine Learning · Computer Vision</div>
+<p>Detects rocks in images with a YOLO object-detection model, covering dataset annotation, training and detection.</p>
+<ul class="f">
+<li><span class="b done">BUILT</span>Annotated dataset, model training, image detection</li>
+</ul>
+<div class="tags"><span class="tag">Python</span><span class="tag">YOLO</span><span class="tag">Computer Vision</span></div>
+</article>
+
+</div>
+</section>
+
+<section id="skills">
+<h2 class="rv">Skills &amp; Certification</h2>
+<div class="skills">
+<div class="card rv"><h4>AI &amp; ML</h4><p>Ollama, YOLO, computer vision, edge AI</p></div>
+<div class="card rv"><h4>Linux &amp; DevOps</h4><p>Ubuntu, system administration. Red Hat RHCSA certified; learning for EX188</p></div>
+<div class="card rv"><h4>Robotics &amp; IoT</h4><p>ROS2, Raspberry Pi, ESP32, LoRa, GSM, sensors</p></div>
+<div class="card rv"><h4>Software</h4><p>Java, SQL, C, Python, FastAPI, Dart/Flutter, SQLite, Firebase, JavaScript</p></div>
+</div>
+</section>
+
+<footer id="contact">
+<p>Want to talk about a project or collaboration? Email me at <a href="mailto:viky007221@gmail.com" style="color:var(--accent)">viky007221@gmail.com</a> or find me on <a href="https://github.com/vigneesh-22" target="_blank" rel="noopener" style="color:var(--accent)">GitHub (vigneesh-22)</a>.</p>
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+document.documentElement.classList.add('js');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// reveal on scroll
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+  els.forEach(function(e,i){e.style.transitionDelay=(i%3)*90+'ms';io.observe(e)});
+})();
+// card tilt (mouse only)
+(function(){
+  if(reduce||!matchMedia('(hover:hover)').matches)return;
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.transitionDelay='0ms';
+      c.style.transform='perspective(900px) rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg) translateZ(10px)';
+    });
+    c.addEventListener('pointerleave',function(){c.style.transform=''});
+  });
+  var t=document.getElementById('t');
+  addEventListener('pointermove',function(e){
+    var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+    t.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*8)+'deg)';
+  });
+})();
+// 3D background
+(function(){
+  if(typeof THREE==='undefined')return;
+  var cv=document.getElementById('bg'),ren;
+  try{ren=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}
+  ren.setPixelRatio(Math.min(devicePixelRatio,2));
+  var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.1,100);cam.position.z=9;
+  function css(n){return new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#7c93ff')}
+  var mA=new THREE.MeshBasicMaterial({wireframe:true,transparent:true,opacity:.55});
+  var mB=new THREE.MeshBasicMaterial({wireframe:true,transparent:true,opacity:.45});
+  var pm=new THREE.PointsMaterial({size:.05,transparent:true,opacity:.8});
+  function colors(){var a=css('--accent'),b=css('--accent2');mA.color=a;mB.color=b;pm.color=a}
+  colors();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){setTimeout(colors,50)});
+  var g=new THREE.Group();scene.add(g);
+  var ico=new THREE.Mesh(new THREE.IcosahedronGeometry(2.6,1),mA);ico.position.set(3.2,.6,0);g.add(ico);
+  var knot=new THREE.Mesh(new THREE.TorusKnotGeometry(.9,.28,120,16),mB);knot.position.set(-4.2,-2.2,-2);g.add(knot);
+  var oct=[];
+  for(var i=0;i<6;i++){
+    var m=new THREE.Mesh(i%2?new THREE.OctahedronGeometry(.45):new THREE.BoxGeometry(.6,.6,.6),i%2?mB:mA);
+    m.position.set((Math.random()-.5)*16,(Math.random()-.5)*12,(Math.random()-.5)*6-2);
+    m.userData.s=.2+Math.random()*.6;m.userData.p=Math.random()*6;oct.push(m);g.add(m);
+  }
+  var N=450,pos=new Float32Array(N*3);
+  for(var j=0;j<N*3;j++)pos[j]=(Math.random()-.5)*(j%3==2?18:26);
+  var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  var pts=new THREE.Points(pg,pm);scene.add(pts);
+  var mx=0,my=0,sy=0;
+  addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  addEventListener('scroll',function(){sy=scrollY},{passive:true});
+  function size(){ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ico.position.x=innerWidth<700?1.2:3.2;}
+  addEventListener('resize',size);size();
+  var clock=new THREE.Clock();
+  function frame(){
+    var t=clock.getElapsedTime();
+    if(!reduce){
+      ico.rotation.x=t*.15+sy*.0008;ico.rotation.y=t*.22;
+      knot.rotation.x=t*.3;knot.rotation.y=t*.2;
+      oct.forEach(function(o){o.rotation.x=t*o.userData.s;o.rotation.y=t*o.userData.s*.8;o.position.y+=Math.sin(t+o.userData.p)*.002});
+      pts.rotation.y=t*.02;
+    }
+    var sc=Math.min(sy/(document.body.scrollHeight||1),1);
+    g.rotation.y+=((mx*.6+sc*2)-g.rotation.y)*.05;
+    g.rotation.x+=((my*.4)-g.rotation.x)*.05;
+    cam.position.y=-sy*.004;cam.position.z=9-sc*3;
+    ren.render(scene,cam);
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+// active nav link
+(function(){
+  var links=document.querySelectorAll('nav a'),secs=['projects','skills','contact'].map(function(i){return document.getElementById(i)});
+  function upd(){var y=scrollY+innerHeight*.35,cur=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+  addEventListener('scroll',upd,{passive:true});upd();
+  var nav=document.querySelector('nav'),tab=document.getElementById('navtab');
+  nav.addEventListener('click',function(e){if(e.target.closest('a')){setTimeout(function(){nav.classList.add('away');document.body.classList.add('navaway')},350)}});
+  tab.addEventListener('click',function(){nav.classList.remove('away');document.body.classList.remove('navaway')});
+})();
+</script>
+</body>
+</html>
